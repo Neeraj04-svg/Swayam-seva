@@ -1,0 +1,62 @@
+{
+  "reports": [
+    {
+      "id": "RPT001",
+      "title": "Large Pothole on Main Street",
+      "description": "A deep pothole is causing traffic issues near the central library.",
+      "category": "Pothole",
+      "priority": "High",
+      "status": "Pending",
+      "location": { "lat": 12.8238, "lng": 80.0437 },
+      "user": { "name": "John Doe", "contact": "john.d@example.com" },
+      "createdAt": "2025-09-05T10:00:00Z",
+      "updatedAt": "2025-09-05T10:00:00Z",
+      "imageUrl": "https://via.placeholder.com/300x200.png?text=Pothole"
+    },
+    {
+      "id": "RPT002",
+      "title": "Streetlight Out at Oak Avenue",
+      "description": "The streetlight at the corner of Oak and 5th has been out for 3 days.",
+      "category": "Streetlight",
+      "priority": "Medium",
+      "status": "In Progress",
+      "location": { "lat": 12.8250, "lng": 80.0450 },
+      "user": { "name": "Jane Smith", "contact": "jane.s@example.com" },
+      "createdAt": "2025-09-04T14:30:00Z",
+      "updatedAt": "2025-09-06T09:00:00Z",
+      "imageUrl": "https://via.placeholder.com/300x200.png?text=Streetlight+Out"
+    },
+    {
+      "id": "RPT003",
+      "title": "Graffiti on Park Wall",
+      "description": "Graffiti found on the main wall of the community park.",
+      "category": "Graffiti",
+      "priority": "Low",
+      "status": "Resolved",
+      "location": { "lat": 12.8220, "lng": 80.0415 },
+      "user": { "name": "Peter Jones", "contact": "peter.j@example.com" },
+      "createdAt": "2025-09-02T08:00:00Z",
+      "updatedAt": "2025-09-04T17:00:00Z",
+      "imageUrl": "https://via.placeholder.com/300x200.png?text=Graffiti"
+    },
+    {
+      "id": "RPT004",
+      "title": "Broken Traffic Signal",
+      "description": "The traffic signal at the intersection of Maple and Pine is malfunctioning.",
+      "category": "Traffic Issue",
+      "priority": "Urgent",
+      "status": "Pending",
+      "location": { "lat": 12.8265, "lng": 80.0480 },
+      "user": { "name": "Susan Williams", "contact": "susan.w@example.com" },
+      "createdAt": "2025-09-06T11:00:00Z",
+      "updatedAt": "2025-09-06T11:00:00Z",
+      "imageUrl": "https://via.placeholder.com/300x200.png?text=Broken+Signal"
+    }
+  ],
+  "users": [
+    { "id": "USR001", "name": "John Doe", "reportsCount": 1 },
+    { "id": "USR002", "name": "Jane Smith", "reportsCount": 1 },
+    { "id": "USR003", "name": "Peter Jones", "reportsCount": 1 },
+    { "id": "USR004", "name": "Susan Williams", "reportsCount": 1 }
+  ]
+}
