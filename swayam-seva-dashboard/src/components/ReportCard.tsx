@@ -1,8 +1,7 @@
-import Link from 'next/link';
 import { Report } from '@/types';
 import { MapPin, User, Mail, Calendar } from 'lucide-react';
 
-// Helper functions for styling tags (already updated)
+// Helper functions for styling tags for a white background
 const getStatusColor = (status: Report['status']) => {
   switch (status) {
     case 'Pending': return 'bg-yellow-100 text-yellow-800';
@@ -24,31 +23,24 @@ const getPriorityColor = (priority: Report['priority']) => {
 
 export default function ReportCard({ report }: { report: Report }) {
   return (
-    <div className="bg-white rounded-lg shadow-md overflow-hidden flex flex-col">
+    <div className="bg-white rounded-lg shadow-md overflow-hidden flex flex-col border border-black">
       <img src={report.imageUrl} alt={report.title} className="w-full h-48 object-cover" />
       
       <div className="p-4 flex flex-col flex-grow">
-        {/* Category & Priority Tags */}
         <div className="flex justify-between items-center mb-2">
-          {/* FIX: Removed dark mode class */}
-          <span className="text-sm font-semibold text-gray-800">{report.category}</span>
+          <span className="text-sm font-semibold text-blue-600">{report.category}</span>
           <span className={`px-2.5 py-1 text-xs font-semibold rounded-full ${getPriorityColor(report.priority)}`}>
             {report.priority}
           </span>
         </div>
         
-        {/* Title & Description */}
-        {/* FIX: Removed dark mode classes */}
         <h3 className="text-lg font-bold text-gray-900 truncate" title={report.title}>{report.title}</h3>
         <p className="text-sm text-gray-600 mt-1 flex-grow clamp-3">
           {report.description}
         </p>
         
-        {/* FIX: Removed dark mode class */}
         <div className="border-t my-3"></div>
 
-        {/* User & Location Details */}
-        {/* FIX: Removed dark mode class */}
         <div className="space-y-2 text-sm text-gray-500">
           <div className="flex items-center gap-2">
             <User size={14} />
@@ -64,12 +56,9 @@ export default function ReportCard({ report }: { report: Report }) {
           </div>
         </div>
 
-        {/* FIX: Removed dark mode class */}
         <div className="border-t my-3"></div>
 
-        {/* Footer: ID, Status */}
         <div className="flex justify-between items-center">
-          {/* FIX: Removed dark mode class */}
           <span className="text-xs text-gray-400">ID: {report.id}</span>
           <span className={`px-2.5 py-1 text-xs font-semibold rounded-full ${getStatusColor(report.status)}`}>
             {report.status}

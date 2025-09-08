@@ -1,26 +1,159 @@
-'use client'; // This page must also be a Client Component to use hooks
+'use client'; 
 
 import dynamic from 'next/dynamic';
-import { useMemo } from 'react';
+import { useMemo, useState, useEffect } from 'react';
+import db from '@/data/db.json';
+import { Report } from '@/types';
+import { Calendar, Tag, User, X, Search } from 'lucide-react';
 
 export default function MapPage() {
-  // We use a dynamic import for the Map component. This is essential because Leaflet
-  // needs access to the browser's 'window' object, which doesn't exist on the server.
-  // 'ssr: false' tells Next.js to not even try rendering this component on the server.
-  const Map = useMemo(() => dynamic(
-    () => import('@/components/Map'),
-    { 
-      loading: () => <p className="text-center p-4">A map is loading...</p>,
-      ssr: false 
-    }
-  ), []);
+    const { reports } = db as { reports: Report[] };
+  
+    const [selectedReport, setSelectedReport] = useState<Report | null>(null);
+    const [selectedPriority, setSelectedPriority] = useState('All');
+    const [selectedCategory, setSelectedCategory] = useState('All');
+    const [showNoResultsModal, setShowNoResultsModal] = useState(false);
+    const [searchQuery, setSearchQuery] = useState('');
 
-  return (
-    <div>
-        <h1 className="text-3xl font-bold mb-6 text-gray-900 dark:text-white">Live Map</h1>
-        <div className="h-[75vh] w-full rounded-lg shadow-md overflow-hidden border dark:border-gray-700">
-            <Map />
+    const categories = ['All', ...Array.from(new Set(reports.map(report => report.category)))];
+
+    const filteredReports = useMemo(() => {
+        return reports.filter(report => {
+            const priorityMatch = selectedPriority === 'All' || report.priority === selectedPriority;
+            const categoryMatch = selectedCategory === 'All' || report.category === selectedCategory;
+            return priorityMatch && categoryMatch;
+        });
+    }, [reports, selectedPriority, selectedCategory]);
+
+    useEffect(() => {
+        if (filteredReports.length === 0 && (selectedPriority !== 'All' || selectedCategory !== 'All')) {
+          setShowNoResultsModal(true);
+        } else {
+          setShowNoResultsModal(false);
+        }
+    }, [filteredReports, selectedPriority, selectedCategory]);
+
+    const Map = useMemo(() => dynamic(
+        () => import('@/components/Map'),
+        { 
+            loading: () => <p className="text-center p-4">A map is loading...</p>,
+            ssr: false 
+        }
+    ), []);
+
+    const handleCloseNoResultsModal = () => {
+        setShowNoResultsModal(false);
+        setSelectedPriority('All');
+        setSelectedCategory('All');
+    };
+    
+    const handleSearch = () => {
+        if (!searchQuery.trim()) return;
+        const query = searchQuery.toLowerCase();
+        const result = reports.find(
+            report => report.id.toLowerCase() === query || report.title.toLowerCase().includes(query)
+        );
+        if (result) {
+            setSelectedReport(result);
+        } else {
+            alert('Report not found.');
+        }
+    };
+
+    return (
+        <div>
+            <div className="flex justify-between items-center mb-6">
+                <div className="flex items-center gap-2 bg-white border border-gray-300 rounded-md px-3">
+                    <Search className="text-gray-400" size={18} />
+                    <input 
+                        type="text"
+                        placeholder="Search Report by ID or Title..."
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
+                        className="h-10 bg-transparent focus:outline-none text-gray-900"
+                    />
+                </div>
+                <div className="flex gap-4">
+                    <select value={selectedPriority} onChange={(e) => setSelectedPriority(e.target.value)} className="bg-white border border-gray-300 rounded-md px-3 py-2 text-gray-900">
+                        <option value="All">Select Priority</option>
+                        <option>Low</option>
+                        <option>Medium</option>
+                        <option>High</option>
+                        <option>Urgent</option>
+                    </select>
+                    <select value={selectedCategory} onChange={(e) => setSelectedCategory(e.target.value)} className="bg-white border border-gray-300 rounded-md px-3 py-2 text-gray-900">
+                        {categories.map(category => (
+                            <option key={category} value={category}>{category === 'All' ? 'Select Category' : category}</option>
+                        ))}
+                    </select>
+                </div>
+            </div>
+
+            <div className="flex gap-6 h-[75vh]">
+                <div className="w-1/3 bg-white rounded-lg shadow-md p-6 border border-black overflow-y-auto">
+                    {selectedReport ? (
+                        <div>
+                            <img src={selectedReport.imageUrl} alt={selectedReport.title} className="w-full h-40 object-cover rounded-md mb-4" />
+                            <h2 className="text-xl font-bold text-gray-900">{selectedReport.title}</h2>
+                            <p className="text-sm text-gray-500">ID: {selectedReport.id}</p>
+                            <div className="border-t my-4"></div>
+                            <p className="text-gray-700 mb-4">{selectedReport.description}</p>
+                            <div className="space-y-2 text-sm text-gray-600">
+                                <div className="flex items-center gap-2"><Tag size={16} /> <strong>Category:</strong> {selectedReport.category}</div>
+                                <div className="flex items-center gap-2"><User size={16} /> <strong>By:</strong> {selectedReport.user.name}</div>
+                                <div className="flex items-center gap-2"><Calendar size={16} /> <strong>On:</strong> {new Date(selectedReport.createdAt).toLocaleDateString()}</div>
+                            </div>
+                        </div>
+                    ) : (
+                        <div className="flex items-center justify-center h-full">
+                            <p className="text-gray-500">Click a marker on the map to see details.</p>
+                        </div>
+                    )}
+                </div>
+
+                <div className="w-2/3 rounded-lg shadow-md overflow-hidden border border-black z-10">
+                    <Map 
+                        reports={filteredReports} 
+                        onMarkerClick={(report) => setSelectedReport(report)}
+                        selectedReport={selectedReport}
+                    />
+                </div>
+            </div>
+
+            {showNoResultsModal && (
+                <div 
+                    className="fixed inset-0 bg-black/30 backdrop-blur-sm z-50 flex justify-center items-center p-4"
+                    onClick={handleCloseNoResultsModal}
+                >
+                    <div 
+                        onClick={(e) => e.stopPropagation()}
+                        // FIX: Removed dark mode background class
+                        className="bg-white rounded-lg shadow-2xl w-full max-w-sm"
+                    >
+                        <div className="p-6 text-center">
+                            <div className="flex justify-end">
+                                <button onClick={handleCloseNoResultsModal} className="p-1 rounded-full text-red-500 hover:bg-red-100">
+                                    <X size={20} />
+                                </button>
+                            </div>
+                            {/* FIX: Removed dark mode text classes */}
+                            <p className="text-lg font-medium text-gray-800 mt-2">
+                                No Such Report Found
+                            </p>
+                            <p className="text-sm text-gray-500 mt-2">
+                                Try adjusting your priority or category filters.
+                            </p>
+                            <button 
+                                onClick={handleCloseNoResultsModal} 
+                                className="mt-6 px-4 py-2 text-sm font-semibold text-gray-800 bg-white border border-gray-300 rounded-lg hover:bg-gray-100"
+                            >
+                                Close and Reset Filters
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
-    </div>
-  );
+    );
 }

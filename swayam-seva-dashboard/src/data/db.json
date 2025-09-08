@@ -51,6 +51,19 @@
       "createdAt": "2025-09-06T11:00:00Z",
       "updatedAt": "2025-09-06T11:00:00Z",
       "imageUrl": "https://via.placeholder.com/300x200.png?text=Broken+Signal"
+    },
+    {
+      "id": "RPT005",
+      "title": "Abandoned Vehicle",
+      "description": "An old car has been left on the side of the road for over a week.",
+      "category": "Others",
+      "priority": "Low",
+      "status": "Pending",
+      "location": { "lat": 12.8275, "lng": 80.0490 },
+      "user": { "name": "Mike Brown", "contact": "mike.b@example.com" },
+      "createdAt": "2025-09-07T09:00:00Z",
+      "updatedAt": "2025-09-07T09:00:00Z",
+      "imageUrl": "https://via.placeholder.com/300x200.png?text=Abandoned+Vehicle"
     }
   ],
   "users": [
@@ -58,5 +71,47 @@
     { "id": "USR002", "name": "Jane Smith", "reportsCount": 1 },
     { "id": "USR003", "name": "Peter Jones", "reportsCount": 1 },
     { "id": "USR004", "name": "Susan Williams", "reportsCount": 1 }
+  ],
+  "departments": [
+    {
+      "id": "DEP001",
+      "name": "Sanitation",
+      "head": "Maria Garcia",
+      "contact": "sanitation@city.gov",
+      "totalReports": 150,
+      "resolvedReports": 135
+    },
+    {
+      "id": "DEP002",
+      "name": "Public Works",
+      "head": "David Chen",
+      "contact": "publicworks@city.gov",
+      "totalReports": 210,
+      "resolvedReports": 190
+    },
+    {
+      "id": "DEP003",
+      "name": "Electrical Services",
+      "head": "Priya Singh",
+      "contact": "electrical@city.gov",
+      "totalReports": 85,
+      "resolvedReports": 80
+    },
+    {
+      "id": "DEP004",
+      "name": "Traffic Management",
+      "head": "Kenji Tanaka",
+      "contact": "traffic@city.gov",
+      "totalReports": 120,
+      "resolvedReports": 115
+    },
+    {
+      "id": "DEP005",
+      "name": "Other Departments",
+      "head": "Admin Office",
+      "contact": "admin@city.gov",
+      "totalReports": 45,
+      "resolvedReports": 40
+    }
   ]
 }
