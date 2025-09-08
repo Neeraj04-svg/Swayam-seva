@@ -1,42 +1,87 @@
 'use client';
 
-import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
+import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
-import db from '@/data/db.json';
 import { Report } from '@/types';
+import MarkerClusterGroup from 'react-leaflet-markercluster';
+import { useEffect } from 'react';
 
-// 1. Create a custom icon using the paths from the public folder
-const customIcon = new L.Icon({
-    iconUrl: '/marker-icon.png',
-    iconRetinaUrl: '/marker-icon-2x.png',
-    shadowUrl: '/marker-shadow.png',
-    iconSize: [25, 41],
-    iconAnchor: [12, 41],
-    popupAnchor: [1, -34],
-    shadowSize: [41, 41],
-});
+import 'leaflet.markercluster/dist/MarkerCluster.css';
+import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
 
-export default function Map() {
-    const { reports } = db as { reports: Report[] };
-    const position: [number, number] = [12.8238, 80.0437]; // Default map center
+// This component handles the "pan and zoom" effect
+function MapEffect({ report }: { report: Report | null }) {
+    const map = useMap();
+    useEffect(() => {
+        if (report) {
+            map.flyTo([report.location.lat, report.location.lng], 18, {
+                animate: true,
+                duration: 1.5
+            });
+        }
+    }, [report, map]);
+
+    return null;
+}
+
+// This function now accepts an 'isSelected' flag
+const getPriorityIcon = (priority: Report['priority'], category: string, isSelected: boolean) => {
+  let colorClass = '';
+  switch (priority) {
+    case 'Urgent': colorClass = 'marker-red'; break;
+    case 'High': colorClass = 'marker-orange'; break;
+    case 'Medium': colorClass = 'marker-yellow'; break;
+    case 'Low': colorClass = 'marker-green'; break;
+    default: colorClass = 'bg-gray-500';
+  }
+
+  const letter = category.charAt(0).toUpperCase();
+  // Conditionally add the 'marker-selected' class
+  const selectedClass = isSelected ? 'marker-selected' : '';
+
+  return new L.DivIcon({
+    className: `circular-marker ${colorClass} ${selectedClass}`,
+    iconSize: [24, 24],
+    html: `<b>${letter}</b>`
+  });
+};
+
+interface MapProps {
+    reports: Report[];
+    onMarkerClick: (report: Report) => void;
+    selectedReport: Report | null;
+}
+
+export default function Map({ reports, onMarkerClick, selectedReport }: MapProps) {
+    const position: [number, number] = [12.8238, 80.0437];
 
     return (
-        <MapContainer center={position} zoom={14} scrollWheelZoom={false} style={{ height: '100%', width: '100%' }}>
+        <MapContainer key={reports.length} center={position} zoom={14} scrollWheelZoom={false} style={{ height: '100%', width: '100%' }}>
             <TileLayer
                 attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                 url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
             />
-            {reports.map(report => (
-                // 2. Pass the custom icon to every Marker
-                <Marker key={report.id} position={[report.location.lat, report.location.lng]} icon={customIcon}>
-                    <Popup>
-                        <b>{report.title}</b><br />
-                        Priority: {report.priority} <br />
-                        Status: {report.status}
-                    </Popup>
-                </Marker>
-            ))}
+            
+            <MarkerClusterGroup>
+                {reports.map(report => (
+                    <Marker 
+                        key={report.id} 
+                        position={[report.location.lat, report.location.lng]} 
+                        // Check if this marker is the selected one
+                        icon={getPriorityIcon(report.priority, report.category, report.id === selectedReport?.id)}
+                        eventHandlers={{
+                            click: () => {
+                                onMarkerClick(report);
+                            },
+                        }}
+                    >
+                        <Popup><b>{report.title}</b></Popup>
+                    </Marker>
+                ))}
+            </MarkerClusterGroup>
+
+            <MapEffect report={selectedReport} />
         </MapContainer>
     );
 }

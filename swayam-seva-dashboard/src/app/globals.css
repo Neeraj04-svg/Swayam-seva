@@ -24,3 +24,46 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Custom Marker Icon Styles */
+.circular-marker {
+  border-radius: 50%;
+  width: 1.5rem;  /* 24px */
+  height: 1.5rem; /* 24px */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-weight: bold;
+  font-size: 12px;
+  border: 2px solid white;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+}
+
+.marker-red { background-color: #ef4444; }    /* Red for Urgent */
+.marker-orange { background-color: #f97316; } /* Orange for High */
+.marker-yellow { background-color: #eab308; } /* Yellow for Medium */
+.marker-green { background-color: #22c55e; }  /* Green for Low */
+
+/* --- Marker Cluster Color Override --- */
+
+/* This targets the outer ring of the cluster */
+.marker-cluster-small,
+.marker-cluster-medium,
+.marker-cluster-large {
+    background-color: rgba(40, 40, 40, 0.6);
+}
+
+/* This targets the solid inner circle of the cluster */
+.marker-cluster-small div,
+.marker-cluster-medium div,
+.marker-cluster-large div {
+    background-color: rgba(25, 25, 25, 0.7);
+}
+
+/* Style for the selected marker on the map */
+.marker-selected {
+  border: 3px solid #3b82f6; /* A bright blue border */
+  transform: scale(1.2);
+  transform-origin: center center;
+}
