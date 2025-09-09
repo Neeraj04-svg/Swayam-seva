@@ -3,115 +3,141 @@
     {
       "id": "RPT001",
       "title": "Large Pothole on Main Street",
-      "description": "A deep pothole is causing traffic issues near the central library.",
+      "description": "A deep pothole is causing traffic issues.",
       "category": "Pothole",
       "priority": "High",
-      "status": "Pending",
-      "location": { "lat": 12.8238, "lng": 80.0437 },
-      "user": { "name": "John Doe", "contact": "john.d@example.com" },
+      "status": "Resolved",
+      "department": "Public Works",
+      "location": { "lat": 12.8230, "lng": 80.0443 },
+      "user": { "name": "John Doe", "contact": "+91 98765 43210" },
+      "imageUrl": "https://via.placeholder.com/400x300.png?text=Pothole",
       "createdAt": "2025-09-05T10:00:00Z",
-      "updatedAt": "2025-09-05T10:00:00Z",
-      "imageUrl": "https://via.placeholder.com/300x200.png?text=Pothole"
+      "updatedAt": "2025-09-07T14:00:00Z"
     },
     {
       "id": "RPT002",
       "title": "Streetlight Out at Oak Avenue",
-      "description": "The streetlight at the corner of Oak and 5th has been out for 3 days.",
+      "description": "Streetlight out for 3 days.",
       "category": "Streetlight",
       "priority": "Medium",
       "status": "In Progress",
-      "location": { "lat": 12.8250, "lng": 80.0450 },
-      "user": { "name": "Jane Smith", "contact": "jane.s@example.com" },
+      "department": "Electrical Services",
+      "location": { "lat": 12.8241, "lng": 80.0435 },
+      "user": { "name": "Jane Smith", "contact": "+91 98765 43211" },
+      "imageUrl": "https://via.placeholder.com/400x300.png?text=Streetlight",
       "createdAt": "2025-09-04T14:30:00Z",
-      "updatedAt": "2025-09-06T09:00:00Z",
-      "imageUrl": "https://via.placeholder.com/300x200.png?text=Streetlight+Out"
+      "updatedAt": "2025-09-06T09:00:00Z"
     },
     {
       "id": "RPT003",
       "title": "Graffiti on Park Wall",
-      "description": "Graffiti found on the main wall of the community park.",
+      "description": "Graffiti found on the community park wall.",
       "category": "Graffiti",
       "priority": "Low",
       "status": "Resolved",
-      "location": { "lat": 12.8220, "lng": 80.0415 },
-      "user": { "name": "Peter Jones", "contact": "peter.j@example.com" },
+      "department": "Public Works",
+      "location": { "lat": 12.8225, "lng": 80.0450 },
+      "user": { "name": "Peter Jones", "contact": "+91 98765 43212" },
+      "imageUrl": "https://via.placeholder.com/400x300.png?text=Graffiti",
       "createdAt": "2025-09-02T08:00:00Z",
-      "updatedAt": "2025-09-04T17:00:00Z",
-      "imageUrl": "https://via.placeholder.com/300x200.png?text=Graffiti"
+      "updatedAt": "2025-09-04T17:00:00Z"
     },
     {
       "id": "RPT004",
       "title": "Broken Traffic Signal",
-      "description": "The traffic signal at the intersection of Maple and Pine is malfunctioning.",
+      "description": "Signal is malfunctioning at Maple and Pine.",
       "category": "Traffic Issue",
       "priority": "Urgent",
       "status": "Pending",
-      "location": { "lat": 12.8265, "lng": 80.0480 },
-      "user": { "name": "Susan Williams", "contact": "susan.w@example.com" },
-      "createdAt": "2025-09-06T11:00:00Z",
-      "updatedAt": "2025-09-06T11:00:00Z",
-      "imageUrl": "https://via.placeholder.com/300x200.png?text=Broken+Signal"
+      "department": "Traffic Management",
+      "location": { "lat": 12.8218, "lng": 80.0440 },
+      "user": { "name": "Susan Williams", "contact": "+91 98765 43213" },
+      "imageUrl": "https://via.placeholder.com/400x300.png?text=Traffic+Issue",
+      "createdAt": "2025-09-08T11:00:00Z",
+      "updatedAt": "2025-09-08T11:00:00Z"
     },
     {
       "id": "RPT005",
       "title": "Abandoned Vehicle",
-      "description": "An old car has been left on the side of the road for over a week.",
+      "description": "An old car has been left on the road.",
       "category": "Others",
       "priority": "Low",
-      "status": "Pending",
-      "location": { "lat": 12.8275, "lng": 80.0490 },
-      "user": { "name": "Mike Brown", "contact": "mike.b@example.com" },
+      "status": "Resolved",
+      "department": "Other Departments",
+      "location": { "lat": 12.8235, "lng": 80.0429 },
+      "user": { "name": "John Doe", "contact": "+91 98765 43210" },
+      "imageUrl": "https://via.placeholder.com/400x300.png?text=Others",
       "createdAt": "2025-09-07T09:00:00Z",
-      "updatedAt": "2025-09-07T09:00:00Z",
-      "imageUrl": "https://via.placeholder.com/300x200.png?text=Abandoned+Vehicle"
+      "updatedAt": "2025-09-09T10:00:00Z"
+    },
+    {
+      "id": "RPT006",
+      "title": "Stop Sign Vandalized",
+      "description": "The stop sign at the corner of 1st and Elm has been painted over.",
+      "category": "Vandalism",
+      "priority": "High",
+      "status": "Resolved",
+      "department": "Traffic Management",
+      "location": { "lat": 12.8250, "lng": 80.0461 },
+      "user": { "name": "Jane Smith", "contact": "+91 98765 43211" },
+      "imageUrl": "https://via.placeholder.com/400x300.png?text=Vandalism",
+      "createdAt": "2025-09-06T10:00:00Z",
+      "updatedAt": "2025-09-07T18:00:00Z"
+    },
+    {
+      "id": "RPT007",
+      "title": "Water Main Burst near Tech Park",
+      "description": "A major water leak is flooding the road near the university's tech park.",
+      "category": "Water Leak",
+      "priority": "Urgent",
+      "status": "In Progress",
+      "department": "Public Works",
+      "location": { "lat": 12.8260, "lng": 80.0455 },
+      "user": { "name": "Peter Jones", "contact": "+91 98765 43212" },
+      "imageUrl": "https://via.placeholder.com/400x300.png?text=Water+Leak",
+      "createdAt": "2025-09-09T15:00:00Z",
+      "updatedAt": "2025-09-10T01:00:00Z"
+    },
+    {
+      "id": "RPT008",
+      "title": "Overflowing Bins at Hostel Block",
+      "description": "Trash has not been collected for several days and is overflowing.",
+      "category": "Waste Management",
+      "priority": "Medium",
+      "status": "Pending",
+      "department": "Sanitation",
+      "location": { "lat": 12.8205, "lng": 80.0430 },
+      "user": { "name": "Susan Williams", "contact": "+91 98765 43213" },
+      "imageUrl": "https://via.placeholder.com/400x300.png?text=Waste+Management",
+      "createdAt": "2025-09-10T02:30:00Z",
+      "updatedAt": "2025-09-10T02:30:00Z"
+    },
+    {
+      "id": "RPT009",
+      "title": "Minor Crack in Walkway",
+      "description": "A small crack near the library was reported and has been resolved.",
+      "category": "Pothole",
+      "priority": "Low",
+      "status": "Resolved",
+      "department": "Public Works",
+      "location": { "lat": 12.8238, "lng": 80.0465 },
+      "user": { "name": "John Doe", "contact": "+91 98765 43210" },
+      "imageUrl": "https://via.placeholder.com/400x300.png?text=Pothole",
+      "createdAt": "2025-09-08T18:00:00Z",
+      "updatedAt": "2025-09-09T11:00:00Z"
     }
   ],
   "users": [
-    { "id": "USR001", "name": "John Doe", "reportsCount": 1 },
-    { "id": "USR002", "name": "Jane Smith", "reportsCount": 1 },
-    { "id": "USR003", "name": "Peter Jones", "reportsCount": 1 },
-    { "id": "USR004", "name": "Susan Williams", "reportsCount": 1 }
+    { "id": "USR001", "name": "John Doe", "contact": "+91 98765 43210" },
+    { "id": "USR002", "name": "Jane Smith", "contact": "+91 98765 43211" },
+    { "id": "USR003", "name": "Peter Jones", "contact": "+91 98765 43212" },
+    { "id": "USR004", "name": "Susan Williams", "contact": "+91 98765 43213" }
   ],
   "departments": [
-    {
-      "id": "DEP001",
-      "name": "Sanitation",
-      "head": "Maria Garcia",
-      "contact": "sanitation@city.gov",
-      "totalReports": 150,
-      "resolvedReports": 135
-    },
-    {
-      "id": "DEP002",
-      "name": "Public Works",
-      "head": "David Chen",
-      "contact": "publicworks@city.gov",
-      "totalReports": 210,
-      "resolvedReports": 190
-    },
-    {
-      "id": "DEP003",
-      "name": "Electrical Services",
-      "head": "Priya Singh",
-      "contact": "electrical@city.gov",
-      "totalReports": 85,
-      "resolvedReports": 80
-    },
-    {
-      "id": "DEP004",
-      "name": "Traffic Management",
-      "head": "Kenji Tanaka",
-      "contact": "traffic@city.gov",
-      "totalReports": 120,
-      "resolvedReports": 115
-    },
-    {
-      "id": "DEP005",
-      "name": "Other Departments",
-      "head": "Admin Office",
-      "contact": "admin@city.gov",
-      "totalReports": 45,
-      "resolvedReports": 40
-    }
+    { "id": "DEP001", "name": "Sanitation", "head": "Mr. Sharma", "contact": "+91 12345 67890", "totalReports": 1, "resolvedReports": 0 },
+    { "id": "DEP002", "name": "Public Works", "head": "Ms. Gupta", "contact": "+91 12345 67891", "totalReports": 4, "resolvedReports": 3 },
+    { "id": "DEP003", "name": "Electrical Services", "head": "Mr. Khan", "contact": "+91 12345 67892", "totalReports": 1, "resolvedReports": 0 },
+    { "id": "DEP004", "name": "Traffic Management", "head": "Mrs. Devi", "contact": "+91 12345 67893", "totalReports": 2, "resolvedReports": 1 },
+    { "id": "DEP005", "name": "Other Departments", "head": "Mr. Singh", "contact": "+91 12345 67894", "totalReports": 1, "resolvedReports": 1 }
   ]
 }
