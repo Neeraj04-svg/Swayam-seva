@@ -13,3 +13,11 @@ export interface Report {
   updatedAt: string;
   imageUrl: string;
 }
+export interface Department {
+  id: string;
+  name: string;
+  head: string;
+  contact: string;
+  totalReports: number;
+  resolvedReports: number;
+}
