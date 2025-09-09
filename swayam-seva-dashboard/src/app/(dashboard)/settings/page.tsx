@@ -1,23 +1,30 @@
 'use client';
 
 import { useState } from 'react';
-import { X, User, Info } from 'lucide-react';
+import { useAuth } from '@/context/AuthContext';
+import { X, User, Info, LogOut } from 'lucide-react';
 
 export default function SettingsPage() {
-    // State to manage which settings tab is active
-    const [activeTab, setActiveTab] = useState('account');
+    const { logout } = useAuth();
 
-    // All the state and logic for Account Details
+    const [activeTab, setActiveTab] = useState('account');
+    
     const initialUser = {
         name: 'Jagadish',
         email: 'vm9643@srmist.edu.in',
         role: 'Administrator',
         avatarUrl: 'https://via.placeholder.com/150'
     };
+
+    // State to simulate the user's current password
     const [currentUserPassword, setCurrentUserPassword] = useState('password123');
+    
     const [isEditing, setIsEditing] = useState(false);
     const [formData, setFormData] = useState(initialUser);
+
+    // State for the new password fields
     const [passwordFields, setPasswordFields] = useState({ newPassword: '', confirmPassword: '' });
+
     const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
@@ -38,21 +45,25 @@ export default function SettingsPage() {
     };
     
     const handleSave = () => {
+        // Check if user is trying to change the password
         if (passwordFields.newPassword || passwordFields.confirmPassword) {
             if (passwordFields.newPassword !== passwordFields.confirmPassword) {
                 alert("Error: New passwords do not match.");
-                return;
+                return; // Stop the save process
             }
             if (passwordFields.newPassword.length < 8) {
                 alert("Error: New password must be at least 8 characters long.");
-                return;
+                return; // Stop the save process
             }
+            // In a real app, you would send this to a secure backend endpoint
             setCurrentUserPassword(passwordFields.newPassword);
             alert("Password has been updated successfully!");
         }
+
+        // Save other account details (name, email)
         alert("Account details have been saved!");
         setIsEditing(false);
-        setPasswordFields({ newPassword: '', confirmPassword: ''});
+        setPasswordFields({ newPassword: '', confirmPassword: ''}); // Clear password fields
     };
 
     const handleVerifyPassword = () => {
@@ -90,6 +101,13 @@ export default function SettingsPage() {
                             <Info size={20} />
                             About
                         </button>
+                        <button
+                            onClick={logout}
+                            className="w-full flex items-center gap-3 p-3 rounded-lg text-left text-red-600 hover:bg-red-50 dark:hover:bg-red-900/50 transition-colors"
+                        >
+                            <LogOut size={20} />
+                            Logout
+                        </button>
                     </nav>
                 </aside>
 
@@ -107,13 +125,15 @@ export default function SettingsPage() {
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
                                     <label className="block text-sm font-medium text-gray-600 dark:text-gray-300">Full Name</label>
-                                    <input type="text" name="name" value={formData.name} onChange={handleInputChange} disabled={!isEditing} className="mt-1 block w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 border rounded-md shadow-sm disabled:bg-gray-200 dark:disabled:bg-gray-900 disabled:cursor-not-allowed" />
+                                    <input type="text" name="name" value={formData.name} onChange={handleInputChange} disabled={!isEditing} className="mt-1 block w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm disabled:bg-gray-200 dark:disabled:bg-gray-900 disabled:cursor-not-allowed" />
                                 </div>
                                 <div>
                                     <label className="block text-sm font-medium text-gray-600 dark:text-gray-300">Email Address</label>
-                                    <input type="email" name="email" value={formData.email} onChange={handleInputChange} disabled={!isEditing} className="mt-1 block w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 border rounded-md shadow-sm disabled:bg-gray-200 dark:disabled:bg-gray-900 disabled:cursor-not-allowed" />
+                                    <input type="email" name="email" value={formData.email} onChange={handleInputChange} disabled={!isEditing} className="mt-1 block w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm disabled:bg-gray-200 dark:disabled:bg-gray-900 disabled:cursor-not-allowed" />
                                 </div>
                             </div>
+                            
+                            {/* Change Password Section - Visible only in edit mode */}
                             {isEditing && (
                                 <>
                                     <div className="border-t dark:border-gray-700 my-6"></div>
@@ -121,18 +141,19 @@ export default function SettingsPage() {
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                         <div>
                                             <label className="block text-sm font-medium text-gray-600 dark:text-gray-300">New Password</label>
-                                            <input type="password" name="newPassword" value={passwordFields.newPassword} onChange={handleInputChange} placeholder="••••••••" className="mt-1 block w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 border rounded-md shadow-sm" />
+                                            <input type="password" name="newPassword" value={passwordFields.newPassword} onChange={handleInputChange} placeholder="••••••••" className="mt-1 block w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm" />
                                         </div>
                                         <div>
                                             <label className="block text-sm font-medium text-gray-600 dark:text-gray-300">Confirm New Password</label>
-                                            <input type="password" name="confirmPassword" value={passwordFields.confirmPassword} onChange={handleInputChange} placeholder="••••••••" className="mt-1 block w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 border rounded-md shadow-sm" />
+                                            <input type="password" name="confirmPassword" value={passwordFields.confirmPassword} onChange={handleInputChange} placeholder="••••••••" className="mt-1 block w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm" />
                                         </div>
                                     </div>
                                 </>
                             )}
+
                             {isEditing && (
                                 <div className="mt-6 flex justify-end gap-3">
-                                    <button onClick={handleCancel} className="px-6 py-2 text-sm font-semibold rounded-lg hover:bg-gray-200">Cancel</button>
+                                    <button onClick={handleCancel} className="px-6 py-2 text-sm font-semibold rounded-lg hover:bg-gray-200 dark:text-gray-200 dark:hover:bg-gray-600">Cancel</button>
                                     <button onClick={handleSave} className="px-6 py-2 text-sm font-semibold text-white bg-blue-600 rounded-lg hover:bg-blue-700">Save Changes</button>
                                 </div>
                             )}
@@ -155,17 +176,17 @@ export default function SettingsPage() {
                     <div className="bg-white dark:bg-gray-800 rounded-lg shadow-2xl w-full max-w-sm">
                         <div className="p-6">
                             <div className="flex justify-between items-center mb-4">
-                                <h3 className="text-lg font-bold">Verify Your Identity</h3>
-                                <button onClick={() => { setIsPasswordModalOpen(false); setError(''); }} className="p-1 rounded-full hover:bg-gray-200"><X size={20} /></button>
+                                <h3 className="text-lg font-bold text-gray-900 dark:text-white">Verify Your Identity</h3>
+                                <button onClick={() => { setIsPasswordModalOpen(false); setError(''); }} className="p-1 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700"><X size={20} /></button>
                             </div>
-                            <p className="text-sm text-gray-600 mb-4">To continue, please enter your current password.</p>
+                            <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">To continue, please enter your current password.</p>
                             <div>
-                                <label className="block text-sm font-medium">Password</label>
-                                <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} className="mt-1 block w-full px-3 py-2 border rounded-md shadow-sm" placeholder="••••••••" />
+                                <label className="block text-sm font-medium text-gray-600 dark:text-gray-300">Password</label>
+                                <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} className="mt-1 block w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm" placeholder="••••••••" />
                                 {error && <p className="text-red-500 text-xs mt-2">{error}</p>}
                             </div>
                             <div className="mt-6 flex justify-end gap-3">
-                                <button onClick={() => { setIsPasswordModalOpen(false); setError(''); }} className="px-4 py-2 text-sm font-semibold rounded-lg hover:bg-gray-200">Cancel</button>
+                                <button onClick={() => { setIsPasswordModalOpen(false); setError(''); }} className="px-4 py-2 text-sm font-semibold rounded-lg hover:bg-gray-200 dark:text-gray-200 dark:hover:bg-gray-600">Cancel</button>
                                 <button onClick={handleVerifyPassword} className="px-4 py-2 text-sm font-semibold text-white bg-blue-600 rounded-lg hover:bg-blue-700">Verify</button>
                             </div>
                         </div>
@@ -175,4 +196,3 @@ export default function SettingsPage() {
         </div>
     );
 }
-

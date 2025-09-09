@@ -1,11 +1,10 @@
 'use client';
 
-import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { useRouter } from 'next/navigation';
+import { createContext, useContext, useState, ReactNode } from 'react';
 
 interface AuthContextType {
   isAuthenticated: boolean;
-  login: (token: string) => void;
+  login: (password: string) => boolean;
   logout: () => void;
 }
 
@@ -13,25 +12,17 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const router = useRouter();
 
-  useEffect(() => {
-    const token = localStorage.getItem('authToken');
-    if (token) {
+  const login = (password: string): boolean => {
+    if (password === 'password123') {
       setIsAuthenticated(true);
+      return true;
     }
-  }, []);
-
-  const login = (token: string) => {
-    localStorage.setItem('authToken', token);
-    setIsAuthenticated(true);
-    router.push('/');
+    return false;
   };
 
   const logout = () => {
-    localStorage.removeItem('authToken');
     setIsAuthenticated(false);
-    router.push('/login');
   };
 
   return (
