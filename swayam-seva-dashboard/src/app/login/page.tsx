@@ -12,7 +12,7 @@ export default function LoginPage() {
 
   const handleLogin = () => {
     if (login(password)) {
-      router.push('/'); // Redirect to the dashboard on successful login
+      router.push('/');
     } else {
       setError('Incorrect password. Please try again.');
     }

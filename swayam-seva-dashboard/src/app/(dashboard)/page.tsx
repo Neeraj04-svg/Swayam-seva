@@ -9,8 +9,6 @@ import CategoryBarChart from '@/components/CategoryBarChart';
 import StatusDonutChart from '@/components/StatusDonutChart';
 import HighlightedReportsTable from '@/components/HighlightedReportsTable';
 import { Report } from '@/types';
-// The LogoutButton import has been removed as it's no longer used here
-
 
 export default function DashboardPage() {
   const { reports } = useReports();
@@ -29,8 +27,7 @@ export default function DashboardPage() {
 
   return (
     <div>
-      {/* The LogoutButton has been removed from this header */}
-      <div className="hidden lg:flex justify-between items-center mb-6">
+      <div className="mb-6">
         <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Overview</h1>
       </div>
       
@@ -52,7 +49,6 @@ export default function DashboardPage() {
             onViewReport={(report) => setSelectedReport(report)}
         />
       </div>
-
 
       {selectedReport && (
         <div className="fixed inset-0 bg-black/30 backdrop-blur-sm z-50 flex justify-center items-center p-4">
