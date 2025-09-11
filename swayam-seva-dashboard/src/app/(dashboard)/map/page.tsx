@@ -6,7 +6,7 @@ import { useReports } from '@/context/ReportContext';
 import { Report } from '@/types';
 import { Calendar, Tag, User, X, Search } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
-import LogoutButton from '@/components/LogoutButton'; // Import the new component
+// The LogoutButton import has been removed
 
 export default function MapPage() {
     const { reports } = useReports();
@@ -75,7 +75,6 @@ export default function MapPage() {
 
     return (
         <div>
-            {/* Header with filters and logout button */}
             <div className="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
                 <div className="flex items-center gap-2 bg-white border border-gray-300 rounded-md px-3 w-full md:w-auto">
                     <Search className="text-gray-400" size={18} />
@@ -101,12 +100,10 @@ export default function MapPage() {
                             <option key={category} value={category}>{category === 'All' ? 'Select Category' : category}</option>
                         ))}
                     </select>
-                    {/* The reusable logout button is added here */}
-                    <LogoutButton />
+                    {/* The LogoutButton has been removed from here */}
                 </div>
             </div>
 
-            {/* Main layout */}
             <div className="flex flex-col lg:flex-row gap-6 h-auto lg:h-[75vh]">
                 <div className="w-full lg:w-1/3 h-[50vh] lg:h-full bg-white rounded-lg shadow-md p-6 border border-black overflow-y-auto">
                     {selectedReport ? (
@@ -138,7 +135,6 @@ export default function MapPage() {
                 </div>
             </div>
 
-            {/* No Results Modal */}
             {showNoResultsModal && (
                 <div 
                     className="fixed inset-0 bg-black/30 backdrop-blur-sm z-50 flex justify-center items-center p-4"
@@ -173,4 +169,3 @@ export default function MapPage() {
         </div>
     );
 }
-

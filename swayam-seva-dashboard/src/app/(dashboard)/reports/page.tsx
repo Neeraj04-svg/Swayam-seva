@@ -7,7 +7,7 @@ import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { Report } from '@/types';
 import ExpandedReportView from '@/components/ExpandedReportView';
-import LogoutButton from '@/components/LogoutButton'; // Import the LogoutButton component
+// The LogoutButton import has been removed
 
 function ReportsPageClient() {
   const { reports } = useReports();
@@ -30,10 +30,9 @@ function ReportsPageClient() {
 
   return (
     <div>
+      {/* The LogoutButton has been removed from this header */}
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-3xl font-bold text-gray-900">Reports</h1>
-        {/* Add the LogoutButton component here */}
-        <LogoutButton />
       </div>
 
       <div className="flex space-x-2 border-b mb-6 overflow-x-auto pb-2">
@@ -72,4 +71,3 @@ export default function ReportsPage() {
         </Suspense>
     );
 }
-
