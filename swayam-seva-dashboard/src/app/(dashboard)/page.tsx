@@ -1,19 +1,20 @@
 'use client'; 
 
 import { useState } from 'react';
+import { useReports } from '@/context/ReportContext';
+import db from '@/data/db.json';
 import SummaryCard from '@/components/SummaryCard';
 import { File, CheckCircle, Clock, Users, X } from 'lucide-react';
-import db from '@/data/db.json';
-import CategoryBarChart from '@/components/CategoryChart';
-import StatusDonutChart from '@/components/StatusChart';
+import CategoryBarChart from '@/components/CategoryBarChart';
+import StatusDonutChart from '@/components/StatusDonutChart';
 import HighlightedReportsTable from '@/components/HighlightedReportsTable';
 import { Report } from '@/types';
+// The LogoutButton import has been removed as it's no longer used here
+
 
 export default function DashboardPage() {
-  const { reports, users } = db as {
-    reports: Report[];
-    users: Array<any>;
-  };
+  const { reports } = useReports();
+  const { users } = db; 
 
   const [selectedReport, setSelectedReport] = useState<Report | null>(null);
 
@@ -28,9 +29,12 @@ export default function DashboardPage() {
 
   return (
     <div>
-      <h1 className="text-3xl font-bold mb-6 text-gray-900 dark:text-white">Overview</h1>
+      {/* The LogoutButton has been removed from this header */}
+      <div className="hidden lg:flex justify-between items-center mb-6">
+        <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Overview</h1>
+      </div>
       
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
         <SummaryCard title="All Reports" value={totalReports} icon={File} />
         <SummaryCard title="Resolved Reports" value={resolvedReports} icon={CheckCircle} />
         <SummaryCard title="Pending Reports" value={pendingReports} icon={Clock} />
@@ -42,14 +46,15 @@ export default function DashboardPage() {
         <StatusDonutChart reports={reports} />
       </div>
 
-      <HighlightedReportsTable
-        reports={highlightedReports}
-        onViewReport={(report) => setSelectedReport(report)}
-      />
+      <div className="mt-8">
+        <HighlightedReportsTable
+            reports={highlightedReports}
+            onViewReport={(report) => setSelectedReport(report)}
+        />
+      </div>
 
-      {/* Modal JSX */}
+
       {selectedReport && (
-        // FIX: Update the classes on this line
         <div className="fixed inset-0 bg-black/30 backdrop-blur-sm z-50 flex justify-center items-center p-4">
           <div className="bg-white dark:bg-gray-800 rounded-lg shadow-2xl w-full max-w-lg">
             <div className="p-6">

@@ -1,34 +1,53 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import '../globals.css';
 import Sidebar from '@/components/Sidebar';
-import { CustomThemeProvider } from '@/context/ThemeContext'; // 1. Import your new provider
-import { AuthProvider } from '@/context/AuthContext';
+import { useAuth } from '@/context/AuthContext';
+import Header from '@/components/Header'; // Import the new Header
 
-export default function RootLayout({
+// This component remains here to protect the dashboard routes
+function ProtectedLayout({ children }: { children: React.ReactNode }) {
+  const { isAuthenticated } = useAuth();
+  const router = useRouter();
+  const [isVerified, setIsVerified] = useState(false);
+
+  useEffect(() => {
+    if (!isAuthenticated) {
+      router.push('/login');
+    } else {
+      setIsVerified(true);
+    }
+  }, [isAuthenticated, router]);
+
+  if (!isVerified) {
+    return <div className="flex items-center justify-center h-screen">Loading...</div>;
+  }
+  
+  return <>{children}</>;
+}
+
+
+export default function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const [isCollapsed, setIsCollapsed] = useState(false);
-
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body>
-        <AuthProvider>
-          {/* 2. Wrap your layout with the CustomThemeProvider */}
-          <CustomThemeProvider>
-            {/* Note: The old ThemeProvider is removed */}
-            <div className="flex h-screen bg-gray-50 dark:bg-gray-900">
-              <Sidebar isCollapsed={isCollapsed} setIsCollapsed={setIsCollapsed} />
-              <main className="flex-1 p-8 overflow-y-auto">
-                {children}
-              </main>
-            </div>
-          </CustomThemeProvider>
-        </AuthProvider>
-      </body>
-    </html>
+    <ProtectedLayout>
+      <div className="flex flex-col h-screen bg-gray-50 dark:bg-gray-900">
+        {/* The new Header component is placed at the top */}
+        <Header />
+        <div className="flex flex-1 overflow-hidden">
+          {/* The Sidebar and main content now sit below the header */}
+          <Sidebar />
+          <main className="flex-1 p-4 md:p-8 overflow-y-auto">
+            {children}
+          </main>
+        </div>
+      </div>
+    </ProtectedLayout>
   );
 }
+

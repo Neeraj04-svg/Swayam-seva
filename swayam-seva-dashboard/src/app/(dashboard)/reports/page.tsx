@@ -1,16 +1,19 @@
 'use client';
 
-import { Suspense } from 'react';
-import db from '@/data/db.json';
+import { Suspense, useState } from 'react';
+import { useReports } from '@/context/ReportContext';
 import ReportCard from '@/components/ReportCard';
-import ReportDetailsModal from '@/components/ReportDetailsModal';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { Report } from '@/types'; // Import the central Report type
+import { Report } from '@/types';
+import ExpandedReportView from '@/components/ExpandedReportView';
+// The LogoutButton import has been removed
 
 function ReportsPageClient() {
-  const { reports } = db as { reports: Report[] };
+  const { reports } = useReports();
   const searchParams = useSearchParams();
+
+  const [expandedReport, setExpandedReport] = useState<Report | null>(null);
 
   const activeStatus = searchParams.get('status') || 'all';
 
@@ -19,23 +22,28 @@ function ReportsPageClient() {
     return report.status.toLowerCase().replace(' ', '-') === activeStatus;
   });
 
-  const statusTabs = ['all', 'pending', 'in-progress', 'resolved'];
+  const statusTabs = ['all', 'pending', 'in-progress', 'resolved', 'rejected'];
+
+  if (expandedReport) {
+    return <ExpandedReportView report={expandedReport} onClose={() => setExpandedReport(null)} />;
+  }
 
   return (
     <div>
+      {/* The LogoutButton has been removed from this header */}
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-bold text-gray-900 ">Reports</h1>
+        <h1 className="text-3xl font-bold text-gray-900">Reports</h1>
       </div>
 
-      <div className="flex space-x-2 border-b dark:border-gray-800 mb-6">
+      <div className="flex space-x-2 border-b mb-6 overflow-x-auto pb-2">
         {statusTabs.map(status => (
           <Link
             key={status}
             href={status === 'all' ? '/reports' : `/reports?status=${status}`}
-            className={`capitalize px-4 py-2 text-sm font-medium transition-colors
+            className={`capitalize flex-shrink-0 px-4 py-2 text-sm font-medium transition-colors
               ${activeStatus === status 
-                ? 'border-b-2 border-blue-600 text-blue-600 dark:text-blue-400' 
-                : 'text-gray-800 dark:text-gray-800 hover:text-gray-800 dark:hover:text-gray-800'
+                ? 'border-b-2 border-blue-600 text-blue-600' 
+                : 'text-gray-500 hover:text-gray-800'
               }`}
           >
             {status.replace('-', ' ')}
@@ -43,15 +51,15 @@ function ReportsPageClient() {
         ))}
       </div>
 
-      {/* This grid layout will have 3 columns on large screens */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredReports.map((report) => (
-          <ReportCard key={report.id} report={report} />
+          <ReportCard 
+            key={report.id} 
+            report={report}
+            onCardClick={() => setExpandedReport(report)}
+          />
         ))}
       </div>
-      
-      {/* The modal is no longer needed on this page, but you can keep it for quick views if you like */}
-      {/* <ReportDetailsModal reports={reports} /> */}
     </div>
   );
 }

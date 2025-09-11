@@ -6,61 +6,41 @@ import {
   FileText,
   Map,
   Settings,
-  ChevronsLeft,
-  BarChart2, // 1. Import new icon
-  Building,   // 2. Import new icon
+  BarChart2,
+  Building,
 } from 'lucide-react';
 import Link from 'next/link';
 import React from 'react';
 
-interface SidebarProps {
-  isCollapsed: boolean;
-  setIsCollapsed: React.Dispatch<React.SetStateAction<boolean>>;
-}
-
-export default function Sidebar({ isCollapsed, setIsCollapsed }: SidebarProps) {
+export default function Sidebar() {
   const pathname = usePathname();
 
-  // 3. Update the links array
   const navLinks = [
-    { name: 'Overview', href: '/', icon: LayoutDashboard }, // Renamed
+    { name: 'Overview', href: '/', icon: LayoutDashboard },
     { name: 'Reports', href: '/reports', icon: FileText },
-    { name: 'Analytics', href: '/analytics', icon: BarChart2 }, // Added
-    { name: 'Departments', href: '/departments', icon: Building }, // Added
+    { name: 'Analytics', href: '/analytics', icon: BarChart2 },
+    { name: 'Departments', href: '/departments', icon: Building },
     { name: 'Live Map', href: '/map', icon: Map },
     { name: 'Settings', href: '/settings', icon: Settings },
   ];
 
   return (
-    <aside
-      className={`relative bg-white text-gray-700 shadow-xl transition-all duration-300 ease-in-out ${
-        isCollapsed ? 'w-20' : 'w-64'
-      }`}
-    >
-      <div className="p-4">
-        <div className={`flex items-center ${isCollapsed ? 'justify-center' : 'justify-between'}`}>
-          <span className={`text-2xl font-bold ${isCollapsed ? 'hidden' : 'inline'}`}>
-            Swayam Seva
-          </span>
-        </div>
-      </div>
-
-      <nav className="mt-8">
+    <aside className="w-64 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 shadow-xl h-full flex flex-col border-r dark:border-gray-700">
+      {/* The site title and theme toggle have been removed from here */}
+      <nav className="mt-4 flex-grow">
         <ul>
           {navLinks.map((link) => (
             <li key={link.name} className="mt-2">
               <Link
                 href={link.href}
                 className={`flex items-center p-4 rounded-lg mx-2 transition-colors ${
-                  isCollapsed ? 'justify-center' : ''
-                } ${
                   pathname === link.href
-                    ? 'bg-gray-100 font-bold'
-                    : 'hover:bg-gray-100'
+                    ? 'bg-gray-100 dark:bg-gray-700 font-bold'
+                    : 'hover:bg-gray-100 dark:hover:bg-gray-700'
                 }`}
               >
                 <link.icon className="h-6 w-6 flex-shrink-0" />
-                <span className={`ml-4 ${isCollapsed ? 'hidden' : 'inline'}`}>
+                <span className="ml-4">
                   {link.name}
                 </span>
               </Link>
@@ -68,20 +48,6 @@ export default function Sidebar({ isCollapsed, setIsCollapsed }: SidebarProps) {
           ))}
         </ul>
       </nav>
-
-      {/* Collapse Button */}
-      <div className="absolute bottom-4 right-[-12px]">
-        <button
-          onClick={() => setIsCollapsed(!isCollapsed)}
-          className="bg-white p-1.5 rounded-full border shadow-md hover:bg-gray-100"
-        >
-          <ChevronsLeft
-            className={`transition-transform duration-300 ${
-              isCollapsed ? 'rotate-180' : ''
-            }`}
-          />
-        </button>
-      </div>
     </aside>
   );
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useState, ReactNode } from 'react';
+import { createContext, useContext, useState, ReactNode, useEffect } from 'react';
 
 interface AuthContextType {
   isAuthenticated: boolean;
@@ -11,10 +11,18 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  // 1. Initialize state from sessionStorage to remember the login status
+  const [isAuthenticated, setIsAuthenticated] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return sessionStorage.getItem('isAuthenticated') === 'true';
+    }
+    return false;
+  });
 
   const login = (password: string): boolean => {
     if (password === 'password123') {
+      // 2. Save the login status to sessionStorage
+      sessionStorage.setItem('isAuthenticated', 'true');
       setIsAuthenticated(true);
       return true;
     }
@@ -22,6 +30,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const logout = () => {
+    // 3. Clear the login status from sessionStorage
+    sessionStorage.removeItem('isAuthenticated');
     setIsAuthenticated(false);
   };
 
@@ -35,7 +45,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 export function useAuth() {
   const context = useContext(AuthContext);
   if (context === undefined) {
-    throw new Error('useAuth must be used within an AuthProvider');
+    throw new Error('useAuth must be used within a AuthProvider');
   }
   return context;
 }
+

@@ -2,12 +2,15 @@
 
 import dynamic from 'next/dynamic';
 import { useMemo, useState, useEffect } from 'react';
-import db from '@/data/db.json';
+import { useReports } from '@/context/ReportContext';
 import { Report } from '@/types';
 import { Calendar, Tag, User, X, Search } from 'lucide-react';
+import { useSearchParams } from 'next/navigation';
+// The LogoutButton import has been removed
 
 export default function MapPage() {
-    const { reports } = db as { reports: Report[] };
+    const { reports } = useReports();
+    const searchParams = useSearchParams();
   
     const [selectedReport, setSelectedReport] = useState<Report | null>(null);
     const [selectedPriority, setSelectedPriority] = useState('All');
@@ -24,6 +27,16 @@ export default function MapPage() {
             return priorityMatch && categoryMatch;
         });
     }, [reports, selectedPriority, selectedCategory]);
+    
+    useEffect(() => {
+        const reportIdToView = searchParams.get('view');
+        if (reportIdToView) {
+            const report = reports.find(r => r.id === reportIdToView);
+            if (report) {
+                setSelectedReport(report);
+            }
+        }
+    }, [searchParams, reports]);
 
     useEffect(() => {
         if (filteredReports.length === 0 && (selectedPriority !== 'All' || selectedCategory !== 'All')) {
@@ -62,36 +75,37 @@ export default function MapPage() {
 
     return (
         <div>
-            <div className="flex justify-between items-center mb-6">
-                <div className="flex items-center gap-2 bg-white border border-gray-300 rounded-md px-3">
+            <div className="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
+                <div className="flex items-center gap-2 bg-white border border-gray-300 rounded-md px-3 w-full md:w-auto">
                     <Search className="text-gray-400" size={18} />
                     <input 
                         type="text"
-                        placeholder="Search Report by ID or Title..."
+                        placeholder="Search by ID or Title..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
-                        className="h-10 bg-transparent focus:outline-none text-gray-900"
+                        className="h-10 bg-transparent focus:outline-none text-gray-900 w-full"
                     />
                 </div>
-                <div className="flex gap-4">
-                    <select value={selectedPriority} onChange={(e) => setSelectedPriority(e.target.value)} className="bg-white border border-gray-300 rounded-md px-3 py-2 text-gray-900">
+                <div className="flex items-center gap-4 w-full md:w-auto">
+                    <select value={selectedPriority} onChange={(e) => setSelectedPriority(e.target.value)} className="bg-white border border-gray-300 rounded-md px-3 py-2 text-gray-900 w-full">
                         <option value="All">Select Priority</option>
                         <option>Low</option>
                         <option>Medium</option>
                         <option>High</option>
                         <option>Urgent</option>
                     </select>
-                    <select value={selectedCategory} onChange={(e) => setSelectedCategory(e.target.value)} className="bg-white border border-gray-300 rounded-md px-3 py-2 text-gray-900">
+                    <select value={selectedCategory} onChange={(e) => setSelectedCategory(e.target.value)} className="bg-white border border-gray-300 rounded-md px-3 py-2 text-gray-900 w-full">
                         {categories.map(category => (
                             <option key={category} value={category}>{category === 'All' ? 'Select Category' : category}</option>
                         ))}
                     </select>
+                    {/* The LogoutButton has been removed from here */}
                 </div>
             </div>
 
-            <div className="flex gap-6 h-[75vh]">
-                <div className="w-1/3 bg-white rounded-lg shadow-md p-6 border border-black overflow-y-auto">
+            <div className="flex flex-col lg:flex-row gap-6 h-auto lg:h-[75vh]">
+                <div className="w-full lg:w-1/3 h-[50vh] lg:h-full bg-white rounded-lg shadow-md p-6 border border-black overflow-y-auto">
                     {selectedReport ? (
                         <div>
                             <img src={selectedReport.imageUrl} alt={selectedReport.title} className="w-full h-40 object-cover rounded-md mb-4" />
@@ -112,7 +126,7 @@ export default function MapPage() {
                     )}
                 </div>
 
-                <div className="w-2/3 rounded-lg shadow-md overflow-hidden border border-black z-10">
+                <div className="w-full lg:w-2/3 h-[60vh] lg:h-full rounded-lg shadow-md overflow-hidden border border-black z-10">
                     <Map 
                         reports={filteredReports} 
                         onMarkerClick={(report) => setSelectedReport(report)}
@@ -128,7 +142,6 @@ export default function MapPage() {
                 >
                     <div 
                         onClick={(e) => e.stopPropagation()}
-                        // FIX: Removed dark mode background class
                         className="bg-white rounded-lg shadow-2xl w-full max-w-sm"
                     >
                         <div className="p-6 text-center">
@@ -137,7 +150,6 @@ export default function MapPage() {
                                     <X size={20} />
                                 </button>
                             </div>
-                            {/* FIX: Removed dark mode text classes */}
                             <p className="text-lg font-medium text-gray-800 mt-2">
                                 No Such Report Found
                             </p>
