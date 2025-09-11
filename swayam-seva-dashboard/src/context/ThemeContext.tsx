@@ -12,10 +12,11 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function CustomThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>('light'); // Default to light
+  // Default to 'light' to avoid flash of unstyled content on first load.
+  const [theme, setTheme] = useState<Theme>('light'); 
 
   useEffect(() => {
-    // On initial load, check for a saved theme in localStorage
+    // On initial client-side load, check for a saved theme in localStorage.
     const savedTheme = localStorage.getItem('theme') as Theme | null;
     if (savedTheme) {
       setTheme(savedTheme);
@@ -23,7 +24,7 @@ export function CustomThemeProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    // Whenever the theme changes, update localStorage and the class on the <html> element
+    // Whenever the theme state changes, update localStorage and the class on the <html> element.
     if (theme === 'dark') {
       document.documentElement.classList.add('dark');
       localStorage.setItem('theme', 'dark');

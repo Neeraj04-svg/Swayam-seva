@@ -2,12 +2,10 @@
 
 import { useState } from 'react';
 import { useAuth } from '@/context/AuthContext';
-import { X, User, Info, LogOut } from 'lucide-react';
+import { X, User, LogOut } from 'lucide-react'; // Removed the 'Info' icon
 
 export default function SettingsPage() {
     const { logout } = useAuth();
-
-    const [activeTab, setActiveTab] = useState('account');
     
     const initialUser = {
         name: 'Jagadish',
@@ -87,20 +85,12 @@ export default function SettingsPage() {
                 {/* Left Side Navigation */}
                 <aside className="w-full md:w-1/4">
                     <nav className="space-y-2">
-                        <button
-                            onClick={() => setActiveTab('account')}
-                            className={`w-full flex items-center gap-3 p-3 rounded-lg text-left transition-colors ${activeTab === 'account' ? 'bg-gray-100 dark:bg-gray-700 font-semibold' : 'hover:bg-gray-100 dark:hover:bg-gray-700'}`}
+                        <div
+                            className={`w-full flex items-center gap-3 p-3 rounded-lg text-left bg-gray-100 dark:bg-gray-700 font-semibold`}
                         >
                             <User size={20} />
                             Account Details
-                        </button>
-                        <button
-                            onClick={() => setActiveTab('about')}
-                            className={`w-full flex items-center gap-3 p-3 rounded-lg text-left transition-colors ${activeTab === 'about' ? 'bg-gray-100 dark:bg-gray-700 font-semibold' : 'hover:bg-gray-100 dark:hover:bg-gray-700'}`}
-                        >
-                            <Info size={20} />
-                            About
-                        </button>
+                        </div>
                         <button
                             onClick={logout}
                             className="w-full flex items-center gap-3 p-3 rounded-lg text-left text-red-600 hover:bg-red-50 dark:hover:bg-red-900/50 transition-colors"
@@ -113,61 +103,50 @@ export default function SettingsPage() {
 
                 {/* Right Side Content */}
                 <main className="w-full md:w-3/4">
-                    {activeTab === 'account' && (
-                        <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
-                            <div className="flex justify-between items-center mb-4">
-                                <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-200">Account Details</h2>
-                                {!isEditing && <button onClick={() => setIsPasswordModalOpen(true)} className="px-4 py-2 text-sm font-semibold text-blue-600 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">Edit Profile</button>}
+                    <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                        <div className="flex justify-between items-center mb-4">
+                            <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-200">Account Details</h2>
+                            {!isEditing && <button onClick={() => setIsPasswordModalOpen(true)} className="px-4 py-2 text-sm font-semibold text-blue-600 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">Edit Profile</button>}
+                        </div>
+                        <div className="flex items-center space-x-4 mb-6">
+                            <img src={formData.avatarUrl} alt="User Avatar" className="w-20 h-20 rounded-full" />
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label className="block text-sm font-medium text-gray-600 dark:text-gray-300">Full Name</label>
+                                <input type="text" name="name" value={formData.name} onChange={handleInputChange} disabled={!isEditing} className="mt-1 block w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm disabled:bg-gray-200 dark:disabled:bg-gray-900 disabled:cursor-not-allowed" />
                             </div>
-                            <div className="flex items-center space-x-4 mb-6">
-                                <img src={formData.avatarUrl} alt="User Avatar" className="w-20 h-20 rounded-full" />
+                            <div>
+                                <label className="block text-sm font-medium text-gray-600 dark:text-gray-300">Email Address</label>
+                                <input type="email" name="email" value={formData.email} onChange={handleInputChange} disabled={!isEditing} className="mt-1 block w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm disabled:bg-gray-200 dark:disabled:bg-gray-900 disabled:cursor-not-allowed" />
                             </div>
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <div>
-                                    <label className="block text-sm font-medium text-gray-600 dark:text-gray-300">Full Name</label>
-                                    <input type="text" name="name" value={formData.name} onChange={handleInputChange} disabled={!isEditing} className="mt-1 block w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm disabled:bg-gray-200 dark:disabled:bg-gray-900 disabled:cursor-not-allowed" />
-                                </div>
-                                <div>
-                                    <label className="block text-sm font-medium text-gray-600 dark:text-gray-300">Email Address</label>
-                                    <input type="email" name="email" value={formData.email} onChange={handleInputChange} disabled={!isEditing} className="mt-1 block w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm disabled:bg-gray-200 dark:disabled:bg-gray-900 disabled:cursor-not-allowed" />
-                                </div>
-                            </div>
-                            
-                            {/* Change Password Section - Visible only in edit mode */}
-                            {isEditing && (
-                                <>
-                                    <div className="border-t dark:border-gray-700 my-6"></div>
-                                    <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-4">Change Password</h3>
-                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                        <div>
-                                            <label className="block text-sm font-medium text-gray-600 dark:text-gray-300">New Password</label>
-                                            <input type="password" name="newPassword" value={passwordFields.newPassword} onChange={handleInputChange} placeholder="••••••••" className="mt-1 block w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm" />
-                                        </div>
-                                        <div>
-                                            <label className="block text-sm font-medium text-gray-600 dark:text-gray-300">Confirm New Password</label>
-                                            <input type="password" name="confirmPassword" value={passwordFields.confirmPassword} onChange={handleInputChange} placeholder="••••••••" className="mt-1 block w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm" />
-                                        </div>
+                        </div>
+                        
+                        {/* Change Password Section - Visible only in edit mode */}
+                        {isEditing && (
+                            <>
+                                <div className="border-t dark:border-gray-700 my-6"></div>
+                                <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-4">Change Password</h3>
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label className="block text-sm font-medium text-gray-600 dark:text-gray-300">New Password</label>
+                                        <input type="password" name="newPassword" value={passwordFields.newPassword} onChange={handleInputChange} placeholder="••••••••" className="mt-1 block w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm" />
                                     </div>
-                                </>
-                            )}
-
-                            {isEditing && (
-                                <div className="mt-6 flex justify-end gap-3">
-                                    <button onClick={handleCancel} className="px-6 py-2 text-sm font-semibold rounded-lg hover:bg-gray-200 dark:text-gray-200 dark:hover:bg-gray-600">Cancel</button>
-                                    <button onClick={handleSave} className="px-6 py-2 text-sm font-semibold text-white bg-blue-600 rounded-lg hover:bg-blue-700">Save Changes</button>
+                                    <div>
+                                        <label className="block text-sm font-medium text-gray-600 dark:text-gray-300">Confirm New Password</label>
+                                        <input type="password" name="confirmPassword" value={passwordFields.confirmPassword} onChange={handleInputChange} placeholder="••••••••" className="mt-1 block w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm" />
+                                    </div>
                                 </div>
-                            )}
-                        </div>
-                    )}
+                            </>
+                        )}
 
-                    {activeTab === 'about' && (
-                        <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
-                            <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-4">About Swayam Seva</h2>
-                            <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-                                Swayam Seva is a comprehensive civic issue reporting platform designed to connect citizens with their local municipal departments. Our goal is to streamline the process of reporting, tracking, and resolving community issues to build a better, more responsive city for everyone. This administrative portal allows officials to monitor, manage, and analyze incoming reports to allocate resources efficiently and improve public services.
-                            </p>
-                        </div>
-                    )}
+                        {isEditing && (
+                            <div className="mt-6 flex justify-end gap-3">
+                                <button onClick={handleCancel} className="px-6 py-2 text-sm font-semibold rounded-lg hover:bg-gray-200 dark:text-gray-200 dark:hover:bg-gray-600">Cancel</button>
+                                <button onClick={handleSave} className="px-6 py-2 text-sm font-semibold text-white bg-blue-600 rounded-lg hover:bg-blue-700">Save Changes</button>
+                            </div>
+                        )}
+                    </div>
                 </main>
             </div>
 

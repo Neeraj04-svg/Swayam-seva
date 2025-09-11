@@ -1,18 +1,31 @@
 'use client';
 
 import { useAuth } from '@/context/AuthContext';
-import { LogOut } from 'lucide-react';
-import Link from 'next/link';
+import { LogOut, Menu } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
 
-export default function Header() {
+interface HeaderProps {
+    onMenuClick: () => void;
+}
+
+export default function Header({ onMenuClick }: HeaderProps) {
   const { logout } = useAuth();
 
   return (
-    <header className="flex items-center justify-between p-4 bg-white dark:bg-gray-800 border-b dark:border-gray-700 sticky top-0 z-30">
-      <Link href="/" className="text-2xl font-bold text-gray-900 dark:text-white">
-        Swayam Seva
-      </Link>
+    <header className="flex items-center justify-between p-4 bg-white dark:bg-gray-800 border-b dark:border-gray-700 sticky top-0 z-20">
+      {/* Left side: Contains the hamburger menu for mobile */}
+      <div className="flex items-center">
+        <button
+          onClick={onMenuClick}
+          className="md:hidden mr-3 p-1 rounded-md text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
+          aria-label="Open menu"
+        >
+          <Menu size={24} />
+        </button>
+        {/* The "Swayam Seva" Link component has been removed from here */}
+      </div>
+      
+      {/* Right side: Contains theme toggle and logout button */}
       <div className="flex items-center gap-4">
         <ThemeToggle />
         <button
@@ -27,3 +40,4 @@ export default function Header() {
     </header>
   );
 }
+
