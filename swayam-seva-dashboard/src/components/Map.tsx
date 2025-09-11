@@ -7,15 +7,16 @@ import { Report } from '@/types';
 import MarkerClusterGroup from 'react-leaflet-markercluster';
 import { useEffect } from 'react';
 
+// Import marker cluster CSS
 import 'leaflet.markercluster/dist/MarkerCluster.css';
 import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
 
-// This component handles the "pan and zoom" effect
+// This component handles the "pan and zoom" effect when a report is selected
 function MapEffect({ report }: { report: Report | null }) {
     const map = useMap();
     useEffect(() => {
         if (report) {
-            map.flyTo([report.location.lat, report.location.lng], 18, {
+            map.flyTo([report.location.lat, report.location.lng], 18, { // Zoom in to level 18
                 animate: true,
                 duration: 1.5
             });
@@ -25,7 +26,7 @@ function MapEffect({ report }: { report: Report | null }) {
     return null;
 }
 
-// This function now accepts an 'isSelected' flag
+// This function creates the custom colored/lettered icons
 const getPriorityIcon = (priority: Report['priority'], category: string, isSelected: boolean) => {
   let colorClass = '';
   switch (priority) {
@@ -37,8 +38,7 @@ const getPriorityIcon = (priority: Report['priority'], category: string, isSelec
   }
 
   const letter = category.charAt(0).toUpperCase();
-  // Conditionally add the 'marker-selected' class
-  const selectedClass = isSelected ? 'marker-selected' : '';
+  const selectedClass = isSelected ? 'marker-selected' : ''; // Applies highlight style
 
   return new L.DivIcon({
     className: `circular-marker ${colorClass} ${selectedClass}`,
@@ -53,7 +53,7 @@ interface MapProps {
     selectedReport: Report | null;
 }
 
-export default function Map({ reports, onMarkerClick, selectedReport }: MapProps) {
+export default function Map({ reports = [], onMarkerClick, selectedReport }: MapProps) {
     const position: [number, number] = [12.8238, 80.0437];
 
     return (
@@ -68,7 +68,6 @@ export default function Map({ reports, onMarkerClick, selectedReport }: MapProps
                     <Marker 
                         key={report.id} 
                         position={[report.location.lat, report.location.lng]} 
-                        // Check if this marker is the selected one
                         icon={getPriorityIcon(report.priority, report.category, report.id === selectedReport?.id)}
                         eventHandlers={{
                             click: () => {

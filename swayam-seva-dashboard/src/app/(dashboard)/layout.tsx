@@ -1,10 +1,32 @@
 'use client';
 
+import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import '../globals.css';
 import Sidebar from '@/components/Sidebar';
-import { useState } from 'react';
+import { CustomThemeProvider } from '@/context/ThemeContext';
+import { AuthProvider, useAuth } from '@/context/AuthContext';
 
-// The 'metadata' object and 'Inter' font import have been removed.
+function ProtectedLayout({ children }: { children: React.ReactNode }) {
+  const { isAuthenticated } = useAuth();
+  const router = useRouter();
+  const [isVerified, setIsVerified] = useState(false);
+
+  useEffect(() => {
+    if (!isAuthenticated) {
+      router.push('/login');
+    } else {
+      setIsVerified(true);
+    }
+  }, [isAuthenticated, router]);
+
+  if (!isVerified) {
+    return <div className="flex items-center justify-center h-screen">Loading...</div>;
+  }
+  
+  return <>{children}</>;
+}
+
 
 export default function RootLayout({
   children,
@@ -14,15 +36,22 @@ export default function RootLayout({
   const [isCollapsed, setIsCollapsed] = useState(false);
 
   return (
-    <html lang="en">
-      <body className="font-sans">
-        <div className="flex h-screen bg-gray-50">
-          <Sidebar isCollapsed={isCollapsed} setIsCollapsed={setIsCollapsed} />
-          <main className="flex-1 p-8 overflow-y-auto">
-            {children}
-          </main>
-        </div>
+    <html lang="en" suppressHydrationWarning>
+      <body>
+        <AuthProvider>
+            <CustomThemeProvider>
+              <ProtectedLayout>
+                <div className="flex h-screen bg-white">
+                  <Sidebar isCollapsed={isCollapsed} setIsCollapsed={setIsCollapsed} />
+                  <main className="flex-1 p-8 overflow-y-auto">
+                    {children}
+                  </main>
+                </div>
+              </ProtectedLayout>
+            </CustomThemeProvider>
+        </AuthProvider>
       </body>
     </html>
   );
 }
+
