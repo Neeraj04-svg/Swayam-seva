@@ -11,7 +11,7 @@
       "department": "Public Works",
       "location": { "lat": 12.8230, "lng": 80.0443 },
       "user": { "name": "John Doe", "contact": "+91 98765 43210" },
-      "imageUrl": "https://via.placeholder.com/400x300.png?text=Pothole",
+      "imageUrl": "https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&q=80&w=400&h=300",
       "createdAt": "2025-09-05T10:00:00Z",
       "updatedAt": "2025-09-07T14:00:00Z"
     },
@@ -25,7 +25,7 @@
       "department": "Electrical Services",
       "location": { "lat": 12.8241, "lng": 80.0435 },
       "user": { "name": "Jane Smith", "contact": "+91 98765 43211" },
-      "imageUrl": "https://via.placeholder.com/400x300.png?text=Streetlight",
+      "imageUrl": "https://images.unsplash.com/photo-1555020131-ab10292723c4?auto=format&fit=crop&q=80&w=400&h=300",
       "createdAt": "2025-09-04T14:30:00Z",
       "updatedAt": "2025-09-06T09:00:00Z"
     },
@@ -39,7 +39,7 @@
       "department": "Public Works",
       "location": { "lat": 12.8225, "lng": 80.0450 },
       "user": { "name": "Peter Jones", "contact": "+91 98765 43212" },
-      "imageUrl": "https://via.placeholder.com/400x300.png?text=Graffiti",
+      "imageUrl": "https://images.unsplash.com/photo-1499540633125-484965b60031?auto=format&fit=crop&q=80&w=400&h=300",
       "createdAt": "2025-09-02T08:00:00Z",
       "updatedAt": "2025-09-04T17:00:00Z"
     },
@@ -53,7 +53,7 @@
       "department": "Traffic Management",
       "location": { "lat": 12.8218, "lng": 80.0440 },
       "user": { "name": "Susan Williams", "contact": "+91 98765 43213" },
-      "imageUrl": "https://via.placeholder.com/400x300.png?text=Traffic+Issue",
+      "imageUrl": "https://images.unsplash.com/photo-1542128962-9d50ad7bf014?auto=format&fit=crop&q=80&w=400&h=300",
       "createdAt": "2025-09-08T11:00:00Z",
       "updatedAt": "2025-09-08T11:00:00Z"
     },
@@ -67,7 +67,7 @@
       "department": "Other Departments",
       "location": { "lat": 12.8235, "lng": 80.0429 },
       "user": { "name": "John Doe", "contact": "+91 98765 43210" },
-      "imageUrl": "https://via.placeholder.com/400x300.png?text=Others",
+      "imageUrl": "https://images.unsplash.com/photo-1520106659779-1f4f4f728bc7?auto=format&fit=crop&q=80&w=400&h=300",
       "createdAt": "2025-09-07T09:00:00Z",
       "updatedAt": "2025-09-09T10:00:00Z"
     },
@@ -81,7 +81,7 @@
       "department": "Traffic Management",
       "location": { "lat": 12.8250, "lng": 80.0461 },
       "user": { "name": "Jane Smith", "contact": "+91 98765 43211" },
-      "imageUrl": "https://via.placeholder.com/400x300.png?text=Vandalism",
+      "imageUrl": "https://images.unsplash.com/photo-1627961168172-243764dcf2b7?auto=format&fit=crop&q=80&w=400&h=300",
       "createdAt": "2025-09-06T10:00:00Z",
       "updatedAt": "2025-09-07T18:00:00Z"
     },
@@ -95,7 +95,7 @@
       "department": "Public Works",
       "location": { "lat": 12.8260, "lng": 80.0455 },
       "user": { "name": "Peter Jones", "contact": "+91 98765 43212" },
-      "imageUrl": "https://via.placeholder.com/400x300.png?text=Water+Leak",
+      "imageUrl": "https://images.unsplash.com/photo-1541888046830-1065ce74c355?auto=format&fit=crop&q=80&w=400&h=300",
       "createdAt": "2025-09-09T15:00:00Z",
       "updatedAt": "2025-09-10T01:00:00Z"
     },
@@ -109,7 +109,7 @@
       "department": "Sanitation",
       "location": { "lat": 12.8205, "lng": 80.0430 },
       "user": { "name": "Susan Williams", "contact": "+91 98765 43213" },
-      "imageUrl": "https://via.placeholder.com/400x300.png?text=Waste+Management",
+      "imageUrl": "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&q=80&w=400&h=300",
       "createdAt": "2025-09-10T02:30:00Z",
       "updatedAt": "2025-09-10T02:30:00Z"
     },
@@ -123,7 +123,7 @@
       "department": "Public Works",
       "location": { "lat": 12.8238, "lng": 80.0465 },
       "user": { "name": "John Doe", "contact": "+91 98765 43210" },
-      "imageUrl": "https://via.placeholder.com/400x300.png?text=Pothole",
+      "imageUrl": "https://images.unsplash.com/photo-1584820927498-cafe4c1eb023?auto=format&fit=crop&q=80&w=400&h=300",
       "createdAt": "2025-09-08T18:00:00Z",
       "updatedAt": "2025-09-09T11:00:00Z"
     }

@@ -1,3 +1,21 @@
+export interface AIAnalysis {
+  is_valid: boolean;
+  rejection_reason: string | null;
+  rejection_code: string | null;
+  needs_human_review: boolean;
+  confidence_score: number | null;
+  detected_category: 'Sanitation' | 'Roads' | 'Electricity' | 'Water' | null;
+  detected_sub_category: string | null;
+  urgency: 'High' | 'Medium' | 'Low' | null;
+  urgency_reason: string | null;
+  affected_scope: 'Spot' | 'Section' | 'Zone' | null;
+  tags: string[];
+  summary_for_staff: string | null;
+  recommended_action: string | null;
+  citizen_safety_tip: string | null;
+  estimated_resolution_hours: number | null;
+}
+
 export interface Report {
   id: string;
   title: string;
@@ -11,6 +29,7 @@ export interface Report {
   createdAt: string;
   updatedAt: string;
   imageUrl: string;
+  aiAnalysis?: AIAnalysis;
 }
 
 export interface Department {

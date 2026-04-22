@@ -1,9 +1,10 @@
 'use client';
 
-import { createContext, useContext, useState, ReactNode } from 'react';
+import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 
 interface AuthContextType {
   isAuthenticated: boolean;
+  isAuthLoaded: boolean;
   login: (password: string) => boolean;
   logout: () => void;
 }
@@ -11,16 +12,30 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [isAuthenticated, setIsAuthenticated] = useState(() => {
-    if (typeof window !== 'undefined') {
-      return sessionStorage.getItem('isAuthenticated') === 'true';
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
+  const [isAuthLoaded, setIsAuthLoaded] = useState(false);
+
+  useEffect(() => {
+    // Check session storage only after mounting (client-side)
+    try {
+      const storedAuth = sessionStorage.getItem('isAuthenticated');
+      if (storedAuth === 'true') {
+        setIsAuthenticated(true);
+      }
+    } catch (error) {
+      console.warn('Session storage access denied or unavailable:', error);
+    } finally {
+      setIsAuthLoaded(true);
     }
-    return false;
-  });
+  }, []);
 
   const login = (password: string): boolean => {
     if (password === 'password123') {
-      sessionStorage.setItem('isAuthenticated', 'true');
+      try {
+        sessionStorage.setItem('isAuthenticated', 'true');
+      } catch (e) {
+        console.warn('Failed to set session storage');
+      }
       setIsAuthenticated(true);
       return true;
     }
@@ -28,12 +43,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const logout = () => {
-    sessionStorage.removeItem('isAuthenticated');
+    try {
+      sessionStorage.removeItem('isAuthenticated');
+    } catch (e) {
+        console.warn('Failed to clear session storage');
+    }
     setIsAuthenticated(false);
   };
 
   return (
-    <AuthContext.Provider value={{ isAuthenticated, login, logout }}>
+    <AuthContext.Provider value={{ isAuthenticated, isAuthLoaded, login, logout }}>
       {children}
     </AuthContext.Provider>
   );

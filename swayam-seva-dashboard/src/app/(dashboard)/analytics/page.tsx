@@ -3,39 +3,24 @@
 
 import { useMemo } from 'react';
 import { Bar, Line, Pie } from 'react-chartjs-2';
-import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  BarElement,
-  Title,
-  Tooltip,
-  Legend,
-  PointElement,
-  LineElement,
-  ArcElement,
-  Filler,
-} from 'chart.js';
+import 'chart.js/auto';
 import { differenceInHours, format } from 'date-fns';
 import db from '@/data/db.json';
 import { Report } from '@/types';
 import { FileText, CheckCircle, Clock, Hourglass, type LucideIcon } from 'lucide-react';
 
-// Register all necessary Chart.js components
-ChartJS.register(
-  CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend, PointElement, LineElement, ArcElement, Filler
-);
-
 // A reusable card component for summary stats
 const SummaryCard = ({ title, value, subtext, icon: Icon }: { title: string; value: string | number; subtext?: string, icon: LucideIcon }) => (
-  <div className="bg-white p-6 rounded-lg shadow-md flex items-center justify-between h-full">
-    <div>
-      <h3 className="text-gray-500 text-sm font-medium">{title}</h3>
-      <p className="text-3xl font-bold mt-2">{value}</p>
-      {subtext && <p className="text-gray-400 text-xs mt-1">{subtext}</p>}
+  <div className="glass-card glow-hover p-6 rounded-3xl border-t-white/20 transition-transform hover:-translate-y-1 h-full flex flex-col justify-between">
+    <div className="flex justify-between items-start mb-4">
+      <div className="w-12 h-12 rounded-2xl bg-blue-500/10 flex items-center justify-center border border-blue-500/20 shadow-[0_0_15px_rgba(85,141,255,0.1)]">
+        <Icon className="h-6 w-6 text-blue-300" />
+      </div>
     </div>
-    <div className="bg-gray-100 p-3 rounded-full">
-      <Icon className="h-6 w-6 text-gray-600" />
+    <div>
+      <h3 className="text-slate-400 font-bold text-xs tracking-widest mb-1 uppercase">{title}</h3>
+      <p className="text-3xl font-bold text-white mt-2">{value}</p>
+      {subtext && <p className="text-blue-300 text-xs mt-1 font-semibold">{subtext}</p>}
     </div>
   </div>
 );
@@ -117,20 +102,20 @@ export default function AnalyticsPage() {
         cumulativeFlow: {
             labels: cumulativeFlow.map(d => d.date),
             datasets: [
-                { label: 'Total Created', data: cumulativeFlow.map(d => d.created), borderColor: '#36A2EB', fill: false, tension: 0.4 },
-                { label: 'Total Resolved', data: cumulativeFlow.map(d => d.resolved), borderColor: '#4BC0C0', fill: false, tension: 0.4 }
+                { label: 'Total Created', data: cumulativeFlow.map(d => d.created), borderColor: '#1e3a8a', backgroundColor: 'rgba(30, 58, 138, 0.1)', fill: true, tension: 0.4 },
+                { label: 'Total Resolved', data: cumulativeFlow.map(d => d.resolved), borderColor: '#059669', backgroundColor: 'rgba(5, 150, 105, 0.1)', fill: true, tension: 0.4 }
             ]
         },
         categoryDistribution: {
             labels: Object.keys(categoryCounts),
-            datasets: [{ data: Object.values(categoryCounts), backgroundColor: ['#36A2EB', '#FF6384', '#FFCE56', '#4BC0C0', '#9966FF', '#FF9F40'] }]
+            datasets: [{ data: Object.values(categoryCounts), backgroundColor: ['#1e40af', '#047857', '#0284c7', '#b45309', '#6d28d9', '#be123c'] }]
         },
         departmentResponse: {
             labels: Object.keys(departmentResponseStats),
             datasets: [
-                { label: 'Best Time (hrs)', data: Object.values(departmentResponseStats).map(d => d.best), backgroundColor: '#4BC0C0' },
-                { label: 'Average Time (hrs)', data: Object.values(departmentResponseStats).map(d => d.avg), backgroundColor: '#FFCE56' },
-                { label: 'Worst Time (hrs)', data: Object.values(departmentResponseStats).map(d => d.worst), backgroundColor: '#FF6384' }
+                { label: 'Best Time (hrs)', data: Object.values(departmentResponseStats).map(d => d.best), backgroundColor: '#059669' },
+                { label: 'Average Time (hrs)', data: Object.values(departmentResponseStats).map(d => d.avg), backgroundColor: '#ea580c' },
+                { label: 'Worst Time (hrs)', data: Object.values(departmentResponseStats).map(d => d.worst), backgroundColor: '#dc2626' }
             ]
         }
       }
@@ -138,8 +123,8 @@ export default function AnalyticsPage() {
   }, [reports]);
 
   return (
-    <div className="space-y-8">
-      <h1 className="text-3xl font-bold text-gray-900">Analytics Dashboard</h1>
+    <div className="space-y-8 pb-10">
+      <h1 className="text-3xl font-bold text-gray-900 dark:text-white border-l-4 border-blue-600 pl-4">Analytics Dashboard</h1>
       
       {/* Summary Cards Section */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -155,8 +140,8 @@ export default function AnalyticsPage() {
       </div>
 
       {/* Top Full-Width Chart */}
-      <div className="bg-white p-6 rounded-lg shadow-md">
-          <div className="h-80">
+      <div className="bg-white dark:bg-[#111] p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800">
+          <div className="relative w-full h-80">
               <Line 
                 options={{ 
                     responsive: true, 
@@ -173,8 +158,8 @@ export default function AnalyticsPage() {
 
       {/* Bottom Two-Column Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-          <div className="lg:col-span-3 bg-white p-6 rounded-lg shadow-md">
-              <div className="h-80">
+          <div className="lg:col-span-3 bg-white dark:bg-[#111] p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800">
+              <div className="relative w-full h-80">
                   <Bar 
                     options={{ 
                         responsive: true, 
@@ -188,8 +173,8 @@ export default function AnalyticsPage() {
                   />
               </div>
           </div>
-          <div className="lg:col-span-2 bg-white p-6 rounded-lg shadow-md">
-              <div className="h-80 flex justify-center">
+          <div className="lg:col-span-2 bg-white dark:bg-[#111] p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800">
+              <div className="relative w-full h-80 flex justify-center">
                   <Pie 
                     options={{ 
                         responsive: true, 

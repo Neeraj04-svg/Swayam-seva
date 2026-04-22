@@ -40,7 +40,7 @@ const getPriorityColor = (priority: Report['priority']) => {
 
 export default function HighlightedReportsTable({ reports, onViewReport }: HighlightedReportsTableProps) {
   return (
-    <div className="bg-white p-6 rounded-lg shadow-md mt-8">
+    <div className="bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700/50 mt-8 transition-all duration-300">
       <h3 className="text-xl font-bold mb-4 text-gray-800">Recent Reports</h3>
       <div className="overflow-x-auto">
         <table className="w-full text-left">
@@ -55,9 +55,9 @@ export default function HighlightedReportsTable({ reports, onViewReport }: Highl
           </thead>
           <tbody>
             {reports.map((report) => (
-              <tr key={report.id} className="border-b hover:bg-gray-50">
+              <tr key={report.id} className="border-b dark:border-gray-700/50 hover:bg-gray-50/80 dark:hover:bg-gray-700/30 transition-colors duration-200">
                 {/* ... (other table cells remain the same) ... */}
-                <td className="p-3 font-medium text-gray-700">{report.id}</td>
+                <td className="p-4 font-medium text-gray-700 dark:text-gray-300">{report.id}</td>
                 <td className="p-3">
                   <span className={`px-3 py-1 rounded-full text-sm font-semibold ${getStatusColor(report.status)}`}>{report.status}</span>
                 </td>
@@ -68,7 +68,7 @@ export default function HighlightedReportsTable({ reports, onViewReport }: Highl
                   {/* Change Link to a Button, make it smaller, and add onClick */}
                   <button
                     onClick={() => onViewReport(report)}
-                    className="flex items-center justify-center mx-auto gap-1 px-3 py-1 text-xs text-blue-600 bg-blue-100 rounded-lg hover:bg-blue-200"
+                    className="flex items-center justify-center mx-auto gap-2 px-4 py-1.5 text-xs font-semibold text-blue-700 dark:text-blue-300 bg-blue-100/80 dark:bg-blue-900/40 rounded-full hover:bg-blue-200 dark:hover:bg-blue-800/60 hover:scale-105 active:scale-95 transition-all duration-200 shadow-sm"
                   >
                     <Eye size={14} />
                     View

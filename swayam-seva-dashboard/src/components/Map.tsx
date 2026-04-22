@@ -4,14 +4,7 @@ import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 import { Report } from '@/types';
-import MarkerClusterGroup from 'react-leaflet-markercluster';
 import { useEffect } from 'react';
-
-// Import marker cluster CSS
-import 'leaflet.markercluster/dist/MarkerCluster.css';
-import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
-
-// This component handles the "pan and zoom" effect when a report is selected
 function MapEffect({ report }: { report: Report | null }) {
     const map = useMap();
     useEffect(() => {
@@ -62,8 +55,7 @@ export default function Map({ reports = [], onMarkerClick, selectedReport }: Map
                 attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                 url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
             />
-            
-            <MarkerClusterGroup>
+            <>
                 {reports.map(report => (
                     <Marker 
                         key={report.id} 
@@ -78,7 +70,7 @@ export default function Map({ reports = [], onMarkerClick, selectedReport }: Map
                         <Popup><b>{report.title}</b></Popup>
                     </Marker>
                 ))}
-            </MarkerClusterGroup>
+            </>
 
             <MapEffect report={selectedReport} />
         </MapContainer>

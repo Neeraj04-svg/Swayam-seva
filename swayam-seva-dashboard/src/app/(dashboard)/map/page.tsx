@@ -1,14 +1,22 @@
 'use client'; 
 
 import dynamic from 'next/dynamic';
-import { useMemo, useState, useEffect } from 'react';
+import { useMemo, useState, useEffect, Suspense } from 'react';
 import { useReports } from '@/context/ReportContext';
 import { Report } from '@/types';
 import { Calendar, Tag, User, X, Search } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 // The LogoutButton import has been removed
 
-export default function MapPage() {
+const Map = dynamic(
+    () => import('@/components/Map'),
+    { 
+        loading: () => <p className="text-center p-4">A map is loading...</p>,
+        ssr: false 
+    }
+);
+
+function MapPageContent() {
     const { reports } = useReports();
     const searchParams = useSearchParams();
   
@@ -45,14 +53,6 @@ export default function MapPage() {
           setShowNoResultsModal(false);
         }
     }, [filteredReports, selectedPriority, selectedCategory]);
-
-    const Map = useMemo(() => dynamic(
-        () => import('@/components/Map'),
-        { 
-            loading: () => <p className="text-center p-4">A map is loading...</p>,
-            ssr: false 
-        }
-    ), []);
 
     const handleCloseNoResultsModal = () => {
         setShowNoResultsModal(false);
@@ -167,5 +167,13 @@ export default function MapPage() {
                 </div>
             )}
         </div>
+    );
+}
+
+export default function MapPage() {
+    return (
+        <Suspense fallback={<div className="flex justify-center items-center h-[75vh]"><div className="w-12 h-12 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin"></div></div>}>
+            <MapPageContent />
+        </Suspense>
     );
 }

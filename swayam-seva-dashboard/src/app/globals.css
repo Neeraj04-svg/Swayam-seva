@@ -3,24 +3,133 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --primary: #171717;
+  --primary-foreground: #fafafa;
+  --secondary: #f5f5f5;
+  --secondary-foreground: #171717;
+  --muted: #f5f5f5;
+  --muted-foreground: #737373;
+  --accent: #f5f5f5;
+  --accent-foreground: #171717;
+  --destructive: #ef4444;
+  --destructive-foreground: #fafafa;
+  --border: #e5e5e5;
+  --input: #e5e5e5;
+  --ring: #171717;
+  --radius: 0.5rem;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-primary: #b0c6ff;
+  --color-primary-container: #558dff;
+  --color-on-primary-container: #002761;
+  --color-secondary: #c5c6ce;
+  --color-secondary-container: #45464e;
+  --color-tertiary: #ffb690;
+  --color-tertiary-container: #e86d17;
+  --color-error: #ffb4ab;
+  --color-on-surface: #e1e2ed;
+  --color-on-secondary-container: #b4b4bd;
+  --color-on-secondary-variant: #45464e;
+  --color-primary-fixed: #d9e2ff;
+  --spacing-gutter: 24px;
+  --spacing-card-gap: 20px;
+  --spacing-margin: 32px;
+  --radius: var(--radius);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root.dark {
+  --background: radial-gradient(circle at 10% 20%, rgb(30, 30, 35) 0%, rgb(15, 17, 21) 90%);
+  --foreground: #ededed;
+  --primary: #fafafa;
+  --primary-foreground: #171717;
+  --secondary: #262626;
+  --secondary-foreground: #fafafa;
+  --muted: #262626;
+  --muted-foreground: #a3a3a3;
+  --accent: #262626;
+  --accent-foreground: #fafafa;
+  --destructive: #dc2626;
+  --destructive-foreground: #fafafa;
+  --border: #262626;
+  --input: #262626;
+  --ring: #d4d4d4;
 }
 
 body {
   background: var(--background);
+  background-attachment: fixed;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Inter', Arial, Helvetica, sans-serif;
+}
+
+/* --- Swayam Seva 2.0 Global Dashboard Styles --- */
+@keyframes gradient-bg {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.dashboard-v2-bg {
+    background: linear-gradient(-45deg, #0b0e14, #121622, #081224, #0f1117);
+    background-size: 400% 400%;
+    animation: gradient-bg 30s ease infinite;
+    color: #e1e2ed;
+}
+
+.dashboard-v2-bg::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background-image: 
+        radial-gradient(circle at 15% 50%, rgba(85, 141, 255, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 85% 30%, rgba(232, 109, 23, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.glass-card {
+    background: rgba(20, 24, 35, 0.45);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+}
+
+.glow-hover {
+    transition: all 0.3s ease;
+}
+.glow-hover:hover {
+    box-shadow: 0 0 25px rgba(85, 141, 255, 0.15);
+    border-color: rgba(85, 141, 255, 0.3);
+}
+
+.hero-gradient {
+    background: linear-gradient(135deg, rgba(232, 109, 23, 0.9) 0%, rgba(147, 0, 10, 0.9) 100%);
+}
+
+.glow-blue {
+    box-shadow: 0 0 15px rgba(176, 198, 255, 0.3);
+}
+
+/* Custom scrollbar for better blend */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: rgba(0,0,0,0.2); 
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.1); 
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255,255,255,0.2); 
 }
 
 /* Custom Marker Icon Styles */
@@ -61,3 +170,5 @@ body {
   transform: scale(1.2);
   transform-origin: center center;
 }
+
+/* Force CSS Rebuild */
